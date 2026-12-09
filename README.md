@@ -4,20 +4,50 @@
 
 ![效果图](nailong.png)
 
-## 快速开始
+## 安装
 
-整个应用就是一个 `index.html`，库和图片全部内嵌在文件里。
+整个应用就是一个 `index.html`，库和图片全部内嵌在文件里，不需要安装依赖、构建或启动服务器。
 
-1. 下载 `index.html`。
-2. 双击，用浏览器打开即可，不需要安装、不需要起服务器、不需要联网。
+### 让 AI 助手安装
 
-也可以克隆整个仓库：
+把下面这句话发给 Claude Code、Codex、WorkBuddy 等能操作电脑的 AI 助手，它会按文末的「安装指引」完成安装：
+
+```text
+帮我安装 https://github.com/paipiange/nailong
+```
+
+### 用命令安装
+
+Windows（PowerShell）：
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\nailong" | Out-Null; Invoke-WebRequest "https://raw.githubusercontent.com/paipiange/nailong/master/index.html" -OutFile "$env:USERPROFILE\nailong\index.html"; Invoke-Item "$env:USERPROFILE\nailong\index.html"
+```
+
+macOS：
+
+```bash
+mkdir -p ~/nailong && curl -L -o ~/nailong/index.html https://raw.githubusercontent.com/paipiange/nailong/master/index.html && open ~/nailong/index.html
+```
+
+Linux：
+
+```bash
+mkdir -p ~/nailong && curl -L -o ~/nailong/index.html https://raw.githubusercontent.com/paipiange/nailong/master/index.html && xdg-open ~/nailong/index.html
+```
+
+### 手动安装
+
+1. 打开 [index.html 的下载链接](https://raw.githubusercontent.com/paipiange/nailong/master/index.html)，保存到任意位置。
+2. 双击下载的文件，用浏览器打开。
+
+也可以克隆整个仓库，然后打开克隆目录里的 `index.html`：
 
 ```bash
 git clone https://github.com/paipiange/nailong.git
 ```
 
-然后打开克隆目录里的 `index.html`。
+安装完成后断网也能使用，只有手势识别功能需要联网。以后更新时，重新执行一次上面的安装命令即可覆盖旧文件。
 
 ## 玩法
 
@@ -69,6 +99,17 @@ git clone https://github.com/paipiange/nailong.git
 - [MediaPipe Hands](https://developers.google.com/mediapipe)（Apache-2.0），未内嵌，仅在开启手势识别时从 jsDelivr 加载
 
 完整许可见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
+
+## 安装指引
+
+本节供 AI 助手阅读。收到“帮我安装 https://github.com/paipiange/nailong”这类请求时，按以下步骤操作：
+
+1. 这是一个单文件网页应用，没有构建步骤，没有依赖包，不要执行 `npm install`、`pip install` 等安装命令，不要启动本地服务器。
+2. 从 `https://raw.githubusercontent.com/paipiange/nailong/master/index.html` 下载 `index.html`，保存到用户主目录下的 `nailong` 文件夹。用户指定了其他位置时，以用户指定的位置为准。文件已存在时直接覆盖。
+3. 检查下载结果：文件大小约 1 MB，内容以 `<!DOCTYPE html>` 开头。不符合说明下载失败，重新下载一次。
+4. 用系统默认浏览器打开这个文件。用户想要桌面快捷方式时，再创建一个指向该文件的快捷方式。
+5. 不要修改文件内容。
+6. 告诉用户：以后双击这个文件就能打开；开启手势识别功能需要联网。
 
 ## 说明
 
