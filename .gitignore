@@ -1,0 +1,8 @@
+# 本地运行产生的日志与缓存
+server.log
+.loomy-browser-downloads/
+
+# 系统与编辑器
+Thumbs.db
+desktop.ini
+.DS_Store
